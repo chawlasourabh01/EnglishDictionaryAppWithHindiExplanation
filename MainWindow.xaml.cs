@@ -25,12 +25,10 @@ public partial class MainWindow : Window
         InitializeComponent();
 
         var httpClient = new HttpClient();
-        var cache = new DictionaryCache(TimeSpan.FromMinutes(10));
         _wordSuggestionService = new WordSuggestionService(httpClient);
         _dictionaryLookupService = new DictionaryLookupService(
             new DictionaryApiService(httpClient),
-            new MyMemoryTranslationService(httpClient),
-            cache);
+            new MyMemoryTranslationService(httpClient));
     }
 
     private async void SearchButton_Click(object sender, RoutedEventArgs e)
@@ -45,9 +43,6 @@ public partial class MainWindow : Window
             : result.Phonetic;
 
         HindiMeaningTextBlock.Text = result.HindiMeaning;
-        CacheTextBlock.Text = result.FromCache
-            ? $"Cached at {result.CachedAt:hh:mm:ss tt}"
-            : $"Saved to cache at {result.CachedAt:hh:mm:ss tt}";
 
         _allDefinitions = result.Definitions;
         _showAllDefinitions = false;

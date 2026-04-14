@@ -93,7 +93,7 @@
                                Foreground="#4F5D75"
                                Text="" />
 
-                    <ListBox x:Name="S"
+                    <ListBox x:Name="DefinitionsListBox"
                              Grid.Row="1"
                              Margin="0,0,0,6"
                              BorderThickness="0"
@@ -162,17 +162,6 @@
                         </StackPanel>
                     </Border>
                 </Grid>
-
-                <Border Grid.Row="3"
-                        HorizontalAlignment="Right"
-                        Padding="6,4"
-                        CornerRadius="10"
-                        Background="#EDF6F9">
-                    <TextBlock x:Name="CacheTextBlock"
-                               FontSize="11"
-                               Foreground="#355070"
-                               Text="No cache yet." />
-                </Border>
 
                 <TextBox x:Name="EmailTextBox"
                          Visibility="Collapsed"
