@@ -6,7 +6,7 @@
         xmlns:models="clr-namespace:DictionaryApp.Models"
         mc:Ignorable="d"
         Title="Dictionary App"
-        Height="400"
+        Height="410"
         Width="516"
         MinHeight="340"
         MinWidth="480"
