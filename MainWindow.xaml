@@ -1,0 +1,183 @@
+﻿<Window x:Class="DictionaryApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:models="clr-namespace:DictionaryApp.Models"
+        mc:Ignorable="d"
+        Title="Dictionary App"
+        Height="400"
+        Width="516"
+        MinHeight="340"
+        MinWidth="480"
+        Background="#FFF6F0">
+    <Grid Margin="18">
+        <Border Padding="16"
+                CornerRadius="18"
+                Background="White">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="8" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <Grid Grid.Row="0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="110" />
+                    </Grid.ColumnDefinitions>
+
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+
+                        <TextBox x:Name="WordTextBox"
+                                 Height="38"
+                                 Padding="10,6"
+                                 FontSize="15"
+                                 VerticalContentAlignment="Center"
+                                 Text="example"
+                                 TextChanged="WordTextBox_TextChanged"
+                                 PreviewKeyDown="WordTextBox_KeyDown"
+                                 KeyDown="WordTextBox_KeyDown" />
+
+                        <Popup x:Name="SuggestionPopup"
+                               Grid.Row="1"
+                               PlacementTarget="{Binding ElementName=WordTextBox}"
+                               Placement="Bottom"
+                               StaysOpen="False"
+                               AllowsTransparency="True">
+                            <Border Width="{Binding ActualWidth, ElementName=WordTextBox}"
+                                    MaxHeight="180"
+                                    Margin="0,4,0,0"
+                                    CornerRadius="12"
+                                    Background="White"
+                                    BorderBrush="#E7D8CD"
+                                    BorderThickness="1">
+                                <ListBox x:Name="SuggestionListBox"
+                                         BorderThickness="0"
+                                         Background="Transparent"
+                                         PreviewMouseLeftButtonUp="SuggestionListBox_PreviewMouseLeftButtonUp"
+                                         KeyDown="SuggestionListBox_KeyDown" />
+                            </Border>
+                        </Popup>
+                    </Grid>
+
+                    <Button Grid.Column="1"
+                            x:Name="SearchButton"
+                            Height="38"
+                            Margin="12,0,0,0"
+                            Background="#E07A5F"
+                            Foreground="White"
+                            BorderBrush="#E07A5F"
+                            FontWeight="SemiBold"
+                            Content="Search"
+                            Click="SearchButton_Click" />
+                </Grid>
+
+                <Grid Grid.Row="1">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <TextBlock x:Name="PhoneticTextBlock"
+                               Margin="0,0,0,8"
+                               Foreground="#4F5D75"
+                               Text="" />
+
+                    <ListBox x:Name="S"
+                             Grid.Row="1"
+                             Margin="0,0,0,6"
+                             BorderThickness="0"
+                             Background="Transparent"
+                             ScrollViewer.VerticalScrollBarVisibility="Auto"
+                             ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                             MaxHeight="92"
+                             Opacity="1">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate DataType="{x:Type models:DefinitionItem}">
+                                <Border Margin="0,0,0,8"
+                                        Padding="12"
+                                        CornerRadius="12"
+                                        Background="#F7FAFC">
+                                    <StackPanel>
+                                        <TextBlock FontWeight="SemiBold"
+                                                   Foreground="#22333B"
+                                                   Text="{Binding PartOfSpeech}" />
+                                        <TextBlock Margin="0,6,0,0"
+                                                   TextWrapping="Wrap"
+                                                   Text="{Binding Meaning}" />
+                                        <TextBlock Margin="0,6,0,0"
+                                                   Foreground="#5C677D"
+                                                   FontStyle="Italic"
+                                                   TextWrapping="Wrap"
+                                                   Text="{Binding Example, StringFormat=Example: {0}}" />
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+
+                    <TextBlock Grid.Row="2"
+                               x:Name="MoreDefinitionsTextBlock"
+                               Margin="0,0,0,8"
+                               Foreground="#B3541E"
+                               FontWeight="SemiBold"
+                               Cursor="Hand"
+                               Text="Show more"
+                               Visibility="Collapsed"
+                               MouseLeftButtonUp="MoreDefinitionsTextBlock_MouseLeftButtonUp" />
+
+                    <TextBlock Grid.Row="3"
+                               x:Name="SynonymsTextBlock"
+                               Margin="0,0,0,10"
+                               TextWrapping="Wrap"
+                               Foreground="#5C677D"
+                               Text="" />
+
+                    <Border Grid.Row="4"
+                            Padding="14"
+                            CornerRadius="12"
+                            Background="#FFF3E6">
+                        <StackPanel>
+                            <TextBlock FontWeight="SemiBold"
+                                       FontSize="16"
+                                       Text="Hindi Meaning / हिंदी अर्थ" />
+                            <TextBlock x:Name="HindiMeaningTextBlock"
+                                       Margin="0,6,0,0"
+                                       TextWrapping="Wrap"
+                                       TextTrimming="CharacterEllipsis"
+                                       LineHeight="20"
+                                       MaxHeight="40"
+                                       FontSize="15"
+                                       Text="Meaning will appear here." />
+                        </StackPanel>
+                    </Border>
+                </Grid>
+
+                <Border Grid.Row="3"
+                        HorizontalAlignment="Right"
+                        Padding="6,4"
+                        CornerRadius="10"
+                        Background="#EDF6F9">
+                    <TextBlock x:Name="CacheTextBlock"
+                               FontSize="11"
+                               Foreground="#355070"
+                               Text="No cache yet." />
+                </Border>
+
+                <TextBox x:Name="EmailTextBox"
+                         Visibility="Collapsed"
+                         Text="" />
+            </Grid>
+        </Border>
+    </Grid>
+</Window>
